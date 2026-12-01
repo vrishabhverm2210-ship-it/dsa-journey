@@ -1,41 +1,53 @@
 class Solution {
 public:
-    long long widthOfBinaryTree(TreeNode* root) {
-        if (root == nullptr) {
-            return 0;
-        }
+    int widthOfBinaryTree(TreeNode* root) {
 
-        long long maxWidth = 0;
-        queue< pair<TreeNode*, long long> > q;
-        // index and root ka pair bana re hain
-        q.push( pair<TreeNode*, long long>(root, 0) ); // pair lo likhne ka trika hai nothing else
+        queue<pair<TreeNode*, unsigned long long>> q;
 
-        while (!q.empty()) {
-            // long long use kiya hai becuase bit vgera ko bhi smbhaalana tha
-            long long levelSize = q.size();
-            long long leftIndex = q.front().second;
-            long long rightIndex = q.back().second;
-            long long width = rightIndex - leftIndex + 1;
-            if (width > maxWidth) {
-                maxWidth = width;
-            }
-    // normal level ordering mai jo loop chalate hain vhi hai
-            for (int i = 0; i < levelSize; i++) {
-                pair<TreeNode*, long long> nodePair = q.front();
+        if(root == NULL) return 0;
+
+        q.push({root, 0});
+
+        unsigned long long maxi = 0;
+
+        while(!q.empty()) {
+
+            int size = q.size();
+            // unsigned long long mini = q.front().second;
+
+            unsigned long long first = 0;
+            unsigned long long last = 0;
+
+            for(int i = 0; i < size; i++) {
+
+                TreeNode* node = q.front().first;
+                unsigned long long idx = q.front().second;
                 q.pop();
-                TreeNode* node = nodePair.first;
-                long long idx = nodePair.second - leftIndex;
 
-                if (node->left ) {   
-                    // index ke liye dhyan rkhna hai left child ko 2*parentuindex+1 and right ke liye +2
-                    q.push( pair<TreeNode*, long long>(node->left, 2 * idx + 1) );
+                // idx = idx - mini;
+
+                // Identify first node
+                if(i == 0) {
+                    first = idx;
                 }
-                if (node->right) {
-                    q.push( pair<TreeNode*, long long>(node->right, 2 * idx + 2) );
+
+                // Identify last node
+                if(i == size - 1) {
+                    last = idx;
+                }
+
+                if(node->left != NULL) {
+                    q.push({node->left, 2*idx + 1});
+                }
+
+                if(node->right != NULL) {
+                    q.push({node->right, 2*idx + 2});
                 }
             }
+
+            maxi = max(maxi, last - first + 1);
         }
 
-        return maxWidth;
+        return maxi;
     }
 };
