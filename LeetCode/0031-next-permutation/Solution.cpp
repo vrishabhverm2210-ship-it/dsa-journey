@@ -20,7 +20,7 @@ public:
         }
         if(res ==-1) return reverse(nums,0,n-1);
 
-
+// now traverse again to find out the greater element than the breakpoint
       for(int i=n-1;i>=0;i--){
         if(nums[i]>nums[res]){
             swap(nums[i],nums[res]);
