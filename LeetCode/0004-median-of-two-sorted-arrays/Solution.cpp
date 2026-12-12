@@ -1,35 +1,40 @@
 class Solution {
 public:
     double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
-        vector<double> arr;
-        int i = 0;
-        int j = 0;
-        while (i < nums1.size() && j < nums2.size()) {
-            if (nums1[i] <= nums2[j]) {
-                arr.push_back(nums1[i]);
+        int n1=nums1.size();
+        int n2=nums2.size();
+        vector<int>res(n1+n2);
+        int i=0;
+        int j=0;
+        int k=0;
+        while(i<n1 && j<n2){
+            if(nums1[i]<nums2[j]){
+                res[k]=nums1[i];
+                k++;
                 i++;
-            } else {
-                arr.push_back(nums2[j]);
+            }
+            else{
+                 res[k]=nums2[j];
+                k++;
                 j++;
             }
         }
-        while (i < nums1.size()) {
-            arr.push_back(nums1[i]);
-            i++;
+        while(i<n1){
+              res[k]=nums1[i];
+                k++;
+                i++;
         }
-        while (j < nums2.size()) {
-            arr.push_back(nums2[j]);
-            j++;
+        while(j<n2){
+                res[k]=nums2[j];
+                k++;
+                j++;
         }
-        int start = 0;
-        int end = arr.size()-1;
-        double ans = -1;
-        double med = start + (end - start) / 2;
-        if (arr.size() % 2 == 0) {
-            ans = (arr[med] + arr[med + 1])/2;
-        } else {
-            ans =arr[med] ;
-        }
-        return ans;
+
+        int len=n1+n2;
+      if (len % 2 == 0) {
+    return (res[len/2 - 1] + res[len/2]) / 2.0;
+}
+
+return res[len/2];
     }
 };
