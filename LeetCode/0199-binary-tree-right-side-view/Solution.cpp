@@ -12,25 +12,25 @@
 class Solution {
 public:
     vector<int> rightSideView(TreeNode* root) {
+         vector<int>  res;
+        queue<TreeNode* >q;
+
         if(root==NULL)return {};
-            queue<TreeNode*>q;
-            vector<int>res;
-            q.push(root);
-            while(!q.empty()){
-                int size=q.size();
-                vector<int>temp(size);
-                int low=0;
-                int high=size-1;
-                while(size--){
-               TreeNode* node=q.front();
+        q.push(root);
+        while(!q.empty()){
+            vector<int>temp;
+            int size=q.size();
+            while(size--){
+                TreeNode* node=q.front();
                 q.pop();
-                temp[low]=node->val;
-                low++;
-                if(node->left)q.push(node->left);
-                if(node->right)q.push(node->right);
-                }
-                res.push_back(temp[high]);
+                temp.push_back(node->val);
+
+                if(node->left!=NULL)q.push(node->left);
+                if(node->right!=NULL)q.push(node->right);
             }
-           return res;
+            int size1=temp.size();
+            res.push_back(temp[size1-1]);
+        }
+return res;
     }
 };
