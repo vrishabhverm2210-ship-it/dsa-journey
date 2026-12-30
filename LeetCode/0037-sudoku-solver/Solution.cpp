@@ -1,36 +1,44 @@
 class Solution {
 public:
-bool isValid(vector<vector<char>>& board,char val,int row,int col){
-    // Check for row
-    for(int i=0;i<9;i++){
-        if(board[row][i]== val)return false;
-    // check for col
-        if(board[i][col]== val)return false;
-    // for 3*3 grid
-        if(board[3*(row/3)+i/3][3*(col/3)+i%3]==val){
-            return false;
+    bool isSafe(int row, int col, vector<vector<char>>& board, char val) {
+        for (int i = 0; i < 9; i++) {
+            // Check row
+            if (board[row][i] == val) return false;
+            // Check column
+            if (board[i][col] == val) return false;
+            // Check 3x3 subgrid
+            int subGridRow = 3 * (row / 3) + i / 3;
+            int subGridCol = 3 * (col / 3) + i % 3;
+            if (board[subGridRow][subGridCol] == val) return false;
         }
-}
-    return true;
-}
-bool fun(vector<vector<char>>& board){
-    for(int i=0;i<board.size();i++){
-        for(int j=0;j<board.size();j++){
-            if(board[i][j] == '.'){
-                for(int val='1';val<='9';val++){
-                    if(isValid(board,val,i,j)){
-                       board[i][j]=val;
-                    if(fun(board))return true;// check krenge ki kahi solve toh nahi ho gya
-                       board[i][j] = '.';
+        return true;
+    }
+
+    bool solve(vector<vector<char>>& board) {
+        int n = 9;
+        for (int row = 0; row < n; row++) {
+            for (int col = 0; col < n; col++) {
+                // Check for empty cell denoted by '.'
+                if (board[row][col] == '.') {
+                    // Try digits '1' to '9'
+                    for (char val = '1'; val <= '9'; val++) {
+                        if (isSafe(row, col, board, val)) {
+                            board[row][col] = val;
+                            if (solve(board)) {
+                                return true;
+                            } else {
+                                board[row][col] = '.'; // backtrack
+                            }
+                        }
+                    }
+                    return false; // no valid number found, backtrack
                 }
             }
-            return false;
         }
+        return true; // solved all cells
     }
-}
-return true;
-}
+
     void solveSudoku(vector<vector<char>>& board) {
-         fun(board);
+        solve(board);
     }
 };
