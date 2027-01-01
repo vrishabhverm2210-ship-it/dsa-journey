@@ -5,7 +5,7 @@ public:
     int val;
     Node* next;
     Node* random;
-    
+
     Node(int _val) {
         val = _val;
         next = NULL;
@@ -16,48 +16,46 @@ public:
 
 class Solution {
 public:
-void insertAtTail( Node*& head,Node* &tail,int temp){
-   Node* newNode=new Node(temp);
-   if(head==NULL){
-    head=newNode;
-    tail=newNode;
-    return;
-   }
-   else{
-    tail->next=newNode;
-    tail=newNode;
-   }
-}
+    void insertAtTail(Node* temp, Node* &clonehead, Node* &clonetail) {
+        Node* node = new Node(temp->val);
+        if (clonehead == NULL) {
+            clonehead = node;
+            clonetail = node;
+            return;
+        } else {
+            clonetail->next = node;
+            clonetail = node;
+        }
+        return;
+    }
     Node* copyRandomList(Node* head) {
-        // Create a clone list
-       Node* cloneHead=NULL;
-       Node* cloneTail=NULL;
-       Node * temp=head;
-       while(temp !=NULL){
-        insertAtTail(cloneHead,cloneTail,temp->val);
-        temp=temp->next;
-       }
-       // create a map
-       map<Node*,Node*>oldToNewNode;
-      Node* originalNode=head;
-      Node * cloneNode= cloneHead;
+        // create a clone lst
+        Node* clonehead = NULL;
+        Node* clonetail = NULL;
+        Node* temp = head;
+        while (temp != NULL) {
+            insertAtTail(temp, clonehead, clonetail);
+            temp = temp->next;
+        }
 
-      while(originalNode !=NULL && cloneNode !=NULL){
-        oldToNewNode[originalNode]=cloneNode;
-        originalNode=originalNode->next;
-        cloneNode=cloneNode->next;
-      }
-        // Ab random vaale ko point karao
-        // reset again
+        // now i want to create a map
+        unordered_map<Node*, Node*> mpp1;
+        Node* cloneNode = clonehead;
+        Node* originalNode = head;
+
+        while(cloneNode!=NULL){
+            mpp1[originalNode]=cloneNode;
+            originalNode=originalNode->next;
+            cloneNode=cloneNode->next;
+        }
+        // now time to point random vala
+        cloneNode=clonehead;
         originalNode=head;
-        cloneNode=cloneHead;
-
-        while(originalNode != NULL){
-            cloneNode->random=oldToNewNode[originalNode->random];
+        while(cloneNode!=NULL){
+            cloneNode->random=mpp1[originalNode->random];
               originalNode=originalNode->next;
         cloneNode=cloneNode->next;
         }
-      
-      return cloneHead;
+        return clonehead;
     }
 };
